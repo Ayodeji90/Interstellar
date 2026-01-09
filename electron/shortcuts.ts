@@ -27,6 +27,7 @@ export class ShortcutsHelper {
     })
 
     globalShortcut.register("CommandOrControl+Enter", async () => {
+      console.log("[ShortcutsHelper] CommandOrControl+Enter pressed")
       await this.appState.processingHelper.processScreenshots()
     })
 

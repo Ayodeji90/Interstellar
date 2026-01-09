@@ -103,6 +103,17 @@ export function initializeIpcHandlers(appState: AppState): void {
     }
   })
 
+  // IPC handler for analyzing text with screenshot
+  ipcMain.handle("analyze-text-with-screenshot", async (event, textQuery: string) => {
+    try {
+      const result = await appState.processingHelper.processTextWithScreenshot(textQuery)
+      return result
+    } catch (error: any) {
+      console.error("Error in analyze-text-with-screenshot handler:", error)
+      throw error
+    }
+  })
+
   ipcMain.handle("quit-app", () => {
     app.quit()
   })

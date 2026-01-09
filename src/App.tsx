@@ -43,6 +43,9 @@ declare global {
       analyzeAudioFromBase64: (data: string, mimeType: string) => Promise<{ text: string; timestamp: number }>
       analyzeAudioFile: (path: string) => Promise<{ text: string; timestamp: number }>
 
+      // Text with Screenshot
+      analyzeTextWithScreenshot: (textQuery: string) => Promise<{ text: string; timestamp: number }>
+
       moveWindowLeft: () => Promise<void>
       moveWindowRight: () => Promise<void>
       quitApp: () => Promise<void>

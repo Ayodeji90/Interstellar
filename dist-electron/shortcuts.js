@@ -26,6 +26,7 @@ class ShortcutsHelper {
             }
         });
         electron_1.globalShortcut.register("CommandOrControl+Enter", async () => {
+            console.log("[ShortcutsHelper] CommandOrControl+Enter pressed");
             await this.appState.processingHelper.processScreenshots();
         });
         electron_1.globalShortcut.register("CommandOrControl+R", () => {

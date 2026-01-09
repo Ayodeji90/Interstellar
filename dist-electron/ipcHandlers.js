@@ -94,6 +94,17 @@ function initializeIpcHandlers(appState) {
             throw error;
         }
     });
+    // IPC handler for analyzing text with screenshot
+    electron_1.ipcMain.handle("analyze-text-with-screenshot", async (event, textQuery) => {
+        try {
+            const result = await appState.processingHelper.processTextWithScreenshot(textQuery);
+            return result;
+        }
+        catch (error) {
+            console.error("Error in analyze-text-with-screenshot handler:", error);
+            throw error;
+        }
+    });
     electron_1.ipcMain.handle("quit-app", () => {
         electron_1.app.quit();
     });

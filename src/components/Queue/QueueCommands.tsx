@@ -69,8 +69,58 @@ const QueueCommands: React.FC<QueueCommandsProps> = ({
     }
   }
 
+  const [textQuery, setTextQuery] = useState("")
+  const [isAnalyzing, setIsAnalyzing] = useState(false)
+
+  const handleTextSubmit = async () => {
+    if (!textQuery.trim()) return
+
+    setIsAnalyzing(true)
+    try {
+      await window.electronAPI.analyzeTextWithScreenshot(textQuery)
+      setTextQuery("") // Clear input after submission
+    } catch (error) {
+      console.error("Error analyzing text with screenshot:", error)
+    } finally {
+      setIsAnalyzing(false)
+    }
+  }
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault()
+      handleTextSubmit()
+    }
+  }
+
   return (
     <div className="pt-2 w-fit">
+      {/* Text Input for Screen Vision */}
+      <div className="mb-3 bg-black/60 backdrop-blur-md rounded-lg p-3">
+        <div className="flex flex-col gap-2">
+          <label className="text-xs text-white/70">Ask about your screen:</label>
+          <div className="flex gap-2">
+            <input
+              type="text"
+              value={textQuery}
+              onChange={(e) => setTextQuery(e.target.value)}
+              onKeyPress={handleKeyPress}
+              placeholder="e.g., 'Can you see my screen?' or 'Analyze my screen'"
+              className="flex-1 bg-white/10 text-white text-sm rounded-md px-3 py-2 outline-none focus:bg-white/15 placeholder-white/40"
+              disabled={isAnalyzing}
+            />
+            <button
+              onClick={handleTextSubmit}
+              disabled={!textQuery.trim() || isAnalyzing}
+              className="bg-blue-500/70 hover:bg-blue-500/90 disabled:bg-white/10 disabled:cursor-not-allowed transition-colors rounded-md px-4 py-2 text-sm text-white font-medium"
+            >
+              {isAnalyzing ? "Analyzing..." : "Analyze"}
+            </button>
+          </div>
+          <p className="text-[10px] text-white/50">This will capture a screenshot and analyze it with your query</p>
+        </div>
+      </div>
+
       <div className="text-xs text-white/90 backdrop-blur-md bg-black/60 rounded-lg py-2 px-4 flex items-center justify-center gap-4">
         {/* Show/Hide */}
         <div className="flex items-center gap-2">

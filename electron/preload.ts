@@ -31,6 +31,7 @@ interface ElectronAPI {
   analyzeAudioFromBase64: (data: string, mimeType: string) => Promise<{ text: string; timestamp: number }>
   analyzeAudioFile: (path: string) => Promise<{ text: string; timestamp: number }>
   analyzeImageFile: (path: string) => Promise<void>
+  analyzeTextWithScreenshot: (textQuery: string) => Promise<{ text: string; timestamp: number }>
   quitApp: () => Promise<void>
 }
 
@@ -165,5 +166,6 @@ contextBridge.exposeInMainWorld("electronAPI", {
   analyzeAudioFromBase64: (data: string, mimeType: string) => ipcRenderer.invoke("analyze-audio-base64", data, mimeType),
   analyzeAudioFile: (path: string) => ipcRenderer.invoke("analyze-audio-file", path),
   analyzeImageFile: (path: string) => ipcRenderer.invoke("analyze-image-file", path),
+  analyzeTextWithScreenshot: (textQuery: string) => ipcRenderer.invoke("analyze-text-with-screenshot", textQuery),
   quitApp: () => ipcRenderer.invoke("quit-app")
 } as ElectronAPI)

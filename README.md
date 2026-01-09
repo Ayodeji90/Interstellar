@@ -1,4 +1,4 @@
-# Free Cluely
+# Free Interstellar
 
 A desktop application to help you cheat on everything. 
 
@@ -7,7 +7,7 @@ A desktop application to help you cheat on everything.
 ### Prerequisites
 - Make sure you have Node.js installed on your computer
 - Git installed on your computer
-- A Gemini API key (get it from [Google AI Studio](https://makersuite.google.com/app/apikey))
+- Azure OpenAI API credentials (API key, endpoint, and model name)
 
 ### Installation Steps
 
@@ -24,9 +24,11 @@ npm install
 
 3. Set up environment variables:
    - Create a file named `.env` in the root folder
-   - Add your Gemini API key:
+   - Add your Azure OpenAI credentials:
    ```
-   GEMINI_API_KEY=your_api_key_here
+   AZURE_API_KEY=your_azure_api_key_here
+   AZURE_ENDPOINT=your_azure_endpoint_url
+   AZURE_MODEL=grok-4-fast-reasoning
    ```
    - Save the file
 
@@ -39,9 +41,16 @@ npm run dev -- --port 5180
 ```
 
 2. Open another terminal in the same folder and run:
-```bash
-NODE_ENV=development npm run electron:dev
-```
+   
+   **For Windows (PowerShell):**
+   ```powershell
+   $env:NODE_ENV="development"; npm run electron:dev
+   ```
+   
+   **For Mac/Linux:**
+   ```bash
+   NODE_ENV=development npm run electron:dev
+   ```
 
 #### Method 2: Production Mode
 ```bash
@@ -53,7 +62,7 @@ The built app will be in the `release` folder.
 
 1. **Closing the App**: 
    - Press `Cmd + Q` (Mac) or `Ctrl + Q` (Windows/Linux) to quit
-   - Or use Activity Monitor/Task Manager to close `Interview Coder`
+   - Or use Activity Monitor/Task Manager to close `Interstellar`
    - The X button currently doesn't work (known issue)
 
 2. **If the app doesn't start**:
